@@ -108,7 +108,7 @@ after_stamp() {  # dir prefix ext label
   local f waited=0
   while :; do
     f="$(bsh "find $1 -name '$2-*$3' -newer $1/.e2e-stamp 2>/dev/null | sort | head -1")"
-    if [ -n "$f" ] && docker logs "$BKP" 2>&1 | grep -qF "$4 backup OK: $f"; then echo "$f"; return 0; fi
+    if [ -n "$f" ] && docker logs "$BKP" 2>&1 | grep -F "$4 backup OK: $f" >/dev/null; then echo "$f"; return 0; fi
     [ "$waited" -lt "$CYCLE_WAIT" ] || return 1
     sleep 5; waited=$((waited + 5))
   done
@@ -134,13 +134,13 @@ test_backup_valid() {
   local db data
   db="$(after_stamp "$DB_DIR" "$DB_NAME_PREFIX" .gz Database)" || { fail "no database backup after the stamp within ${CYCLE_WAIT}s"; return 1; }
   bsh "gunzip -t '$db'" || { fail "gunzip -t failed on $db"; return 1; }
-  bsh "gunzip -c '$db' | head -5" | grep -q "PostgreSQL database dump" || { fail "$db does not start as a PostgreSQL dump"; return 1; }
+  bsh "gunzip -c '$db' | head -5" | grep "PostgreSQL database dump" >/dev/null || { fail "$db does not start as a PostgreSQL dump"; return 1; }
   local tables
   tables="$(bsh "gunzip -c '$db' | grep -cE '^CREATE TABLE public\\.nc_'" || true)"
   [ "${tables:-0}" -gt 10 ] || { fail "$db holds $tables of NocoDB's nc_ tables"; return 1; }
   echo "  $db: opens, $tables nc_ tables"
   data="$(after_stamp "$DATA_DIR" "$DATA_NAME_PREFIX" .tar.gz Data)" || { fail "no data archive after the stamp within ${CYCLE_WAIT}s"; return 1; }
-  bsh "tar -tzf '$data'" | grep -qF "${BEFORE_FILE#/}" || { fail "$data lists no $BEFORE_FILE"; return 1; }
+  bsh "tar -tzf '$data'" | grep -F "${BEFORE_FILE#/}" >/dev/null || { fail "$data lists no $BEFORE_FILE"; return 1; }
   echo "  $data: lists, and holds the attachment uploaded before it"
 }
 
