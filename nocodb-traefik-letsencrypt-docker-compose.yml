@@ -9,7 +9,7 @@ x-images:
   traefik: &traefik-image ${TRAEFIK_IMAGE_TAG:-traefik:${TRAEFIK_IMAGE_VERSION:-3.8@sha256:1701c98c915dcfb1e7b38d2aac9b0ac9e0383c7f6fbc5a41bea5a8b5bef183ec}}
   postgres: &postgres-image ${NOCODB_POSTGRES_IMAGE_TAG:-postgres:${NOCODB_POSTGRES_IMAGE_VERSION:-17@sha256:1b1eb5b6a5814539681da4115da7c68dba070af277f94e0a771b05d3b2ff4b3a}}
   redis: &redis-image ${NOCODB_REDIS_IMAGE_TAG:-redis:${NOCODB_REDIS_IMAGE_VERSION:-7.4@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669}}
-  nocodb: &nocodb-image ${NOCODB_IMAGE_TAG:-nocodb/nocodb:${NOCODB_IMAGE_VERSION:-2026.11.0@sha256:f843d5aa8daa3bf6556a2e5ef210658af1b3c2103fba59010fb000cbdb770759}}
+  nocodb: &nocodb-image ${NOCODB_IMAGE_TAG:-nocodb/nocodb:${NOCODB_IMAGE_VERSION:-2026.12.0@sha256:21ad9b7518dce838a8c858a642405b2341f1f795b0ac5f5f98e4c89fbdde9d11}}
 
 networks:
   nocodb-network:
