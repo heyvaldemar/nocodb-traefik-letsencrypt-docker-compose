@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_(no unreleased changes yet)_
+### Security
+
+- **`nocodb/nocodb:2026.11.0` moved to `nocodb/nocodb:2026.12.0`.** NocoDB says this release fixes a security incident that happened in NocoDB Cloud and recommends upgrading as soon as possible ([release notes](https://github.com/nocodb/nocodb/releases/tag/2026.12.0)).
+
+### Upgrade notes
+
+- **Back up before you upgrade.** 2026.12.0 converts existing API tokens to a hashed form. Going back to 2026.11.0 after that is not tested; restore the backup taken before the upgrade.
+- **Integrations on a private host** (a local model server, for example) need `NC_SSRF_ALLOWED_CIDRS`. This template does not pass that variable from `.env`; add it to the `nocodb` service's environment in an override file.
+- **Webhooks, attachments and Airtable imports no longer go through `HTTP(S)_PROXY`.** This matters only if you added a proxy yourself; the template sets none.
+- **API clients:** a v3 write that sends a number to a has-many or many-to-many link now returns 422 instead of replacing every link. Webhooks with a body over `NC_WEBHOOK_MAX_BODY_SIZE` (10 MB) are not sent.
 
 ## [1.0.21] - 2026-12-19
 
